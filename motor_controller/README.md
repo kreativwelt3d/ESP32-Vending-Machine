@@ -92,6 +92,8 @@ Standard-Pulsdauer:
 - Aktuelle Motor-zu-Pin-Zuordnung: Motor 1->GPIO5, Motor 2->GPIO6, Motor 3->GPIO7, Motor 4->GPIO8, Motor 5->GPIO9, Motor 6->GPIO10, Motor 7->GPIO11, Motor 8->GPIO12, Motor 9->GPIO13, Motor 10->GPIO14, Motor 11->GPIO17, Motor 12->GPIO18, Motor 13->GPIO1, Motor 14->GPIO2, Motor 15->GPIO38, Motor 16->GPIO39, Motor 17->GPIO40, Motor 18->GPIO41, Motor 19->GPIO42, Motor 20->GPIO47, Motor 21->GPIO48, Motor 22->GPIO19, Motor 23->GPIO20, Motor 24->GPIO3.
 - Wenn `DIR` ebenfalls ueber den Motor-ESP laufen soll, muss der Sketch erweitert werden. Aktuell unterstuetzt der Motor-ESP nur `STEP + ENABLE` entsprechend dem bestehenden Projektansatz.
 
+## WICHTIG: Wenn ein Motor in die andere Richtung drehen soll (für doppelschächte), dann kann der Jumper an einem der Treiber Boards entfernt werden welcher DIR + 5V brückt. Damit dreht dann der Motor in die andere Richtung!
+
 ## Relevante Stellen im Code
 
 - Pin-Konfiguration: `src/main.cpp`
@@ -184,6 +186,7 @@ Default pulse duration:
 - Current motor-to-pin mapping: Motor 1->GPIO5, Motor 2->GPIO6, Motor 3->GPIO7, Motor 4->GPIO8, Motor 5->GPIO9, Motor 6->GPIO10, Motor 7->GPIO11, Motor 8->GPIO12, Motor 9->GPIO13, Motor 10->GPIO14, Motor 11->GPIO17, Motor 12->GPIO18, Motor 13->GPIO1, Motor 14->GPIO2, Motor 15->GPIO38, Motor 16->GPIO39, Motor 17->GPIO40, Motor 18->GPIO41, Motor 19->GPIO42, Motor 20->GPIO47, Motor 21->GPIO48, Motor 22->GPIO19, Motor 23->GPIO20, Motor 24->GPIO3.
 - If `DIR` should also be controlled by the motor ESP, the sketch needs to be extended. At the moment the motor ESP only supports `STEP + ENABLE` based on the current project design.
 
+## IMPORTANT: If you want that a Motor turns in the opposite direction (usable for the double shafts), then you can just remove the jumper from the DIR + 5V pins on the "Stepper Driver Board" that is connected with the motor. The motor will then turn the opposite direction! 
 ## Relevant code locations
 
 - Pin configuration: `src/main.cpp`
